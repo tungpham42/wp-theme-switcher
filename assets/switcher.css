@@ -1,0 +1,67 @@
+/* Selectors are doubled up (.wpts .x) so the active theme's button/list styles don't leak in. */
+.wpts {
+  --ink: #1d1445; --violet: #5b3df5; --pink: #ff4f8b; --sun: #ffc53d; --mist: #f2efff;
+  --spectrum: conic-gradient(from 210deg, var(--violet), var(--pink), var(--sun), #20c7b5, var(--violet));
+  font: 400 15px/1.45 ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink); text-align: left; letter-spacing: normal; text-transform: none;
+}
+.wpts *, .wpts *::before, .wpts *::after { box-sizing: border-box; }
+.wpts [hidden], .wpts[hidden] { display: none !important; }
+.wpts button { font: inherit; letter-spacing: normal; text-transform: none; cursor: pointer; margin: 0; min-height: 0; width: auto; box-shadow: none; text-decoration: none; line-height: 1.2; }
+.wpts button:focus-visible, .wpts input:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+
+.wpts.wpts--inline { background: var(--mist); border-radius: 28px; padding: 28px; margin-block: 24px; container-type: inline-size; }
+.wpts .wpts-title { margin: 0; padding: 0; font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
+.wpts .wpts-hint { margin: 6px 0 22px; font-size: 14px; color: #5d567c; }
+.wpts .wpts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 18px; list-style: none; margin: 0; padding: 0; }
+
+.wpts .wpts-card { margin: 0; padding: 6px; background: #fff; border: 3px solid transparent; border-radius: 20px; min-width: 0; transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s; }
+.wpts .wpts-card::before, .wpts .wpts-card::marker { content: none; }
+.wpts .wpts-card:hover, .wpts .wpts-card:focus-within { transform: translateY(-5px) rotate(-.6deg); box-shadow: 0 18px 30px -14px rgba(61,38,170,.45); }
+.wpts .wpts-card.is-active { background: linear-gradient(#fff,#fff) padding-box, var(--spectrum) border-box; }
+
+.wpts .wpts-card__pick { display: block; position: relative; width: 100%; aspect-ratio: 4/3; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: var(--mist); }
+.wpts .wpts-card__pick img, .wpts .wpts-card__blank { display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; object-position: top; border-radius: 0; }
+.wpts .wpts-card__blank { background: var(--spectrum); }
+.wpts .wpts-card__badge { position: absolute; right: 8px; bottom: 8px; padding: 6px 12px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(6px); transition: .2s; }
+.wpts .wpts-card__pick:hover .wpts-card__badge, .wpts .wpts-card__pick:focus-visible .wpts-card__badge, .wpts .is-active .wpts-card__badge { opacity: 1; transform: none; }
+.wpts .is-active .wpts-card__badge { background: var(--violet); }
+@media (hover: none) { .wpts .wpts-card__badge { opacity: 1; transform: none; } }
+
+.wpts .wpts-card__bar { display: flex; align-items: center; gap: 6px; padding: 8px 4px 2px 6px; min-height: 42px; }
+.wpts .wpts-card__name { flex: 1; font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+.wpts .wpts-card__edit { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--mist); color: var(--violet); }
+.wpts .wpts-card__edit:hover { background: var(--violet); color: #fff; }
+.wpts .wpts-card__editor { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 2px 2px; }
+.wpts .wpts-card__input { flex: 1 0 100%; width: 100%; margin: 0; padding: 8px 10px; border: 2px solid var(--violet); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; }
+.wpts .wpts-btn { padding: 8px 14px; border: 0; border-radius: 99px; font-size: 14px; font-weight: 700; }
+.wpts .wpts-btn--save { background: var(--violet); color: #fff; }
+.wpts .wpts-btn--cancel { background: var(--mist); color: var(--ink); }
+.wpts .wpts-status { margin: 12px 0 0; min-height: 1.4em; font-size: 14px; font-weight: 700; }
+
+.wpts .wpts-fab { position: fixed; z-index: 99990; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 10px; padding: 8px 20px 8px 8px; border: 0; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 800; box-shadow: 0 12px 28px -8px rgba(29,20,69,.55); }
+.wpts .wpts-fab:hover { background: var(--ink); color: #fff; }
+.wpts .wpts-fab__wheel { width: 36px; height: 36px; border-radius: 50%; background: var(--spectrum); transition: transform .6s cubic-bezier(.3,1.4,.5,1); }
+.wpts .wpts-fab:hover .wpts-fab__wheel { transform: rotate(200deg); }
+
+.wpts .wpts-drawer { position: fixed; inset: auto 0 0 0; width: min(1040px, 100%); max-width: 100%; max-height: 86vh; margin: 0 auto; padding: 28px; border: 0; border-radius: 28px 28px 0 0; background: var(--mist); color: var(--ink); overflow: auto; }
+.wpts .wpts-drawer[open] { animation: wpts-up .4s cubic-bezier(.2,1.1,.4,1); }
+.wpts .wpts-drawer::backdrop { background: rgba(29,20,69,.55); backdrop-filter: blur(4px); }
+.wpts .wpts-drawer__close { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--ink); font-size: 24px; }
+.wpts .wpts-drawer .wpts-title { padding-right: 48px; }
+
+/* Full-screen colour wipe while the new theme loads. */
+.wpts-wipe { position: fixed; inset: 0; z-index: 2147483647; background: linear-gradient(130deg, #5b3df5, #ff4f8b 60%, #ffc53d); animation: wpts-wipe .5s ease-in forwards; }
+@keyframes wpts-up { from { transform: translateY(100%); } }
+@keyframes wpts-wipe { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150% at var(--x) var(--y)); } }
+@media (prefers-reduced-motion: reduce) {
+  .wpts *, .wpts-wipe { animation: none !important; transition: none !important; }
+  .wpts .wpts-card:hover, .wpts .wpts-card:focus-within { transform: none; }
+  .wpts-wipe { display: none; }
+}
+@media (max-width: 600px) {
+  .wpts.wpts--inline, .wpts .wpts-drawer { padding: 16px; }
+  .wpts .wpts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .wpts .wpts-card__name { font-size: 14px; }
+  .wpts .wpts-card__badge { right: 4px; bottom: 4px; padding: 4px 8px; font-size: 11px; }
+}

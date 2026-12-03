@@ -1,0 +1,13 @@
+.wpts-admin .wpts-hero { margin: 12px 0 22px; padding: 28px 32px; border-radius: 20px; background: linear-gradient(120deg, #3a22b8, #5b3df5 45%, #d92d70); }
+.wpts-admin .wpts-hero h1 { padding: 0; color: #fff; font-size: 32px; font-weight: 800; }
+.wpts-admin .wpts-hero p { margin: 6px 0 0; color: #fff; font-size: 15px; }
+.wpts-admin .wpts-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 18px; }
+.wpts-admin .wpts-themes li { margin: 0; overflow: hidden; background: #fff; border: 3px solid #e4e0f5; border-radius: 16px; }
+.wpts-admin .wpts-themes li:has(input[type=checkbox]:checked) { border-color: #5b3df5; box-shadow: 0 12px 24px -14px rgba(91,61,245,.7); }
+.wpts-admin .wpts-themes img, .wpts-admin .wpts-blank { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: top; background: #f2efff; }
+.wpts-admin .wpts-body { padding: 14px; }
+.wpts-admin .wpts-toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.wpts-admin .wpts-toggle em { margin-left: auto; padding: 2px 9px; border-radius: 99px; background: #f2efff; color: #3a22b8; font-style: normal; font-size: 12px; }
+.wpts-admin .wpts-name { display: block; margin-top: 12px; color: #50575e; }
+.wpts-admin .wpts-name input { display: block; width: 100%; margin-top: 4px; }
+.wpts-admin .wpts-option { margin-top: 24px; font-size: 14px; }
